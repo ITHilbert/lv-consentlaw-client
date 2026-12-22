@@ -44,11 +44,11 @@ final class VerwaltungOnlineStellenReadmeTest extends TestCase
     }
 
     // AK7
-    public function test_changelog_nennt_1_11_0_als_neuesten_eintrag(): void
+    public function test_changelog_nennt_1_11_0_mit_online_stellen(): void
     {
         $changelog = $this->abschnitt('Changelog');
 
-        $this->assertSame(1, preg_match('/^### (\S+)/m', $changelog, $m), 'Changelog ohne Versionseintrag.');
-        $this->assertSame('1.11.0', $m[1]);
+        $this->assertSame(1, preg_match('/^### 1\.11\.0 [^\n]*\n(.*?)(?=^### |\z)/ms', $changelog, $m), 'Changelog ohne Eintrag 1.11.0.');
+        $this->assertStringContainsString('onlineStellen', $m[1]);
     }
 }
