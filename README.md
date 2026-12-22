@@ -7,7 +7,7 @@ beliebiges Laravel-Projekt – mit Cache und ausfallsicherem Fallback.
 ## Installation
 
 Störungsmeldungen laufen über das Basis-Package `ithilbert/alerts` (auf Packagist, das Paket
-verlangt `^1.0`). Ein eigener `repositories`-Eintrag ist nicht nötig. Installieren:
+verlangt `^1.0 || ^3.0`). Ein eigener `repositories`-Eintrag ist nicht nötig. Installieren:
 
 ```bash
 composer require ithilbert/consentlaw-client
@@ -740,6 +740,10 @@ darf nicht werfen) – dann räumt er nach einem Token-Wechsel die Einträge fr�
 Tokens auf; ohne das Interface funktioniert er unverändert, es wird nur nicht aufgeräumt.
 
 ## Changelog
+
+### 1.11.1 (2026-12-22)
+
+- **Geändert:** `ithilbert/alerts` ist in `^1.0 || ^3.0` erlaubt (bisher nur `^1.0`). Projekte können damit auf alerts 3.x gehen: `composer require ithilbert/alerts:^3.0 -W`, vorher die Upgrade-Hinweise zu 2.0.0 und 3.0.0 im Changelog von alerts lesen. Der Client selbst verhält sich unverändert (#4482).
 
 ### 1.11.0 (2026-12-19)
 
