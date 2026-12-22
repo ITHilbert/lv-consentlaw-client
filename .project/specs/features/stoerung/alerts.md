@@ -37,7 +37,7 @@ Grundlage: Diskussion „alerts“ im Package `ithilbert/alerts`, Beschluss 7.
     - Abhängigkeit `illuminate/mail`.
   - Der Listener ist immer registriert.
 - **AK7 — Abhängigkeit & Doku:**
-  - `composer.json`: `require ithilbert/alerts`.
+  - `composer.json`: `require ithilbert/alerts` in `^1.0 || ^3.0`; das Paket läuft mit beiden Hauptversionen.
   - README:
     - Störungsmeldung über alerts,
     - Migration `CONSENTLAW_ALERT_MAIL` → `ALERTS_MAIL_TO`,
