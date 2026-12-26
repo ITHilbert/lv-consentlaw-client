@@ -925,11 +925,14 @@ Verlangt `league/commonmark` ab 2.10.2. Ältere Versionen haben einen DoS in der
 ## Tests
 
 Die Tests laufen ohne Projekt-Datenbank (`phpunit.xml` setzt SQLite `:memory:` fest). Im Workspace
-`packages_dev` aus dem Host-Ordner, ein Befehl:
+`packages_dev`, ein Befehl:
 
 ```bash
-php vendor/bin/phpunit -c packages/consentlaw-client/phpunit.xml
+packages/consentlaw-client/bin/pruefen
 ```
+
+`bin/pruefen` nimmt das eigene `vendor/` des Pakets, sonst das des Hosts; `.claude/bin/pruefen` und
+`abschliessen` rufen es im Paketordner von selbst auf.
 
 Eigenständig im Paket: `composer install && vendor/bin/phpunit`.
 

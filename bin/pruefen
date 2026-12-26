@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Tests des Pakets, Aufruf aus jedem Ordner: bin/pruefen [PHPUnit-Argumente]
+# Nimmt das eigene vendor/ (composer install), sonst das des Hosts packages_dev zwei Ordner darüber.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+for phpunit in vendor/bin/phpunit ../../vendor/bin/phpunit; do
+  [ ! -f "$phpunit" ] || exec php "$phpunit" -c "$PWD/phpunit.xml" "$@"
+done
+echo "PHPUnit fehlt: composer install im Paket oder im Host packages_dev ausführen" >&2
+exit 1
